@@ -1,0 +1,88 @@
+// src/App.jsx
+import { useState } from "react";
+
+const initialData = [
+  { item: "품목1", max: 50, sto: 20, deli: 0, usage: 0, house: 100, unit: 1 },
+  { item: "품목2", max: 30, sto: 15, deli: 0, usage: 0, house: 60, unit: 1 },
+];
+
+export default function App() {
+  const [data, setData] = useState(initialData);
+
+  const handleChange = (index, field, value) => {
+    const newData = [...data];
+    newData[index][field] = Number(value) || 0;
+
+    // DELI 자동 계산 (max - sto)
+    newData[index].deli = Math.max(newData[index].max - newData[index].sto, 0);
+
+    setData(newData);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h1 className="text-xl font-bold mb-4">재고 관리 앱</h1>
+      <table className="w-full border-collapse border border-gray-300 text-sm">
+        <thead className="bg-gray-200">
+          <tr>
+            <th className="border p-2">품목</th>
+            <th className="border p-2">MAX</th>
+            <th className="border p-2">STO</th>
+            <th className="border p-2">DELI</th>
+            <th className="border p-2">USAGE</th>
+            <th className="border p-2">HOUSE</th>
+            <th className="border p-2">UNIT</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr key={i} className="text-center">
+              <td className="border p-2">{row.item}</td>
+              <td className="border p-2">
+                <input
+                  type="number"
+                  value={row.max}
+                  onChange={(e) => handleChange(i, "max", e.target.value)}
+                  className="w-16 border rounded p-1"
+                />
+              </td>
+              <td className="border p-2">
+                <input
+                  type="number"
+                  value={row.sto}
+                  onChange={(e) => handleChange(i, "sto", e.target.value)}
+                  className="w-16 border rounded p-1"
+                />
+              </td>
+              <td className="border p-2">{row.deli}</td>
+              <td className="border p-2">
+                <input
+                  type="number"
+                  value={row.usage}
+                  onChange={(e) => handleChange(i, "usage", e.target.value)}
+                  className="w-16 border rounded p-1"
+                />
+              </td>
+              <td className="border p-2">
+                <input
+                  type="number"
+                  value={row.house}
+                  onChange={(e) => handleChange(i, "house", e.target.value)}
+                  className="w-16 border rounded p-1"
+                />
+              </td>
+              <td className="border p-2">
+                <input
+                  type="number"
+                  value={row.unit}
+                  onChange={(e) => handleChange(i, "unit", e.target.value)}
+                  className="w-16 border rounded p-1"
+                />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
